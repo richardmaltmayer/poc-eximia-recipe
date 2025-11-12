@@ -6,3 +6,4 @@ description: >
   (obj.customerId → obj.customer.id) mantendo compatibilidade com GORM6+.
 recipeList:
   - com.eximia.grails.ReplaceAssociationIdAccessRecipe
+  - com.eximia.grails.CreateAssociationIdMethodRecipe

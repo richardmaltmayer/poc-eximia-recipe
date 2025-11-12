@@ -21,4 +21,4 @@ ARG REWRITE_PLUGIN_VERSION=5.25.0
 ENV REWRITE_PLUGIN_VERSION=${REWRITE_PLUGIN_VERSION}
 
 # Executa o OpenRewrite
-CMD ["bash", "-lc", "mvn -q org.openrewrite.maven:rewrite-maven-plugin:${REWRITE_PLUGIN_VERSION}:run -Drewrite.activeRecipes=com.eximia.grails.ReplaceAssociationIdAccess && echo '✔ Transformação concluída. Verifique os arquivos em /workspace/sample-app'"]
+CMD ["bash", "-lc", "mvn -q org.openrewrite.maven:rewrite-maven-plugin:${REWRITE_PLUGIN_VERSION}:run -Drewrite.activeRecipes=com.eximia.grails.CreateAssociationIdMethodRecipe && echo '✔ Transformação concluída. Verifique os arquivos em /workspace/sample-app'"]
