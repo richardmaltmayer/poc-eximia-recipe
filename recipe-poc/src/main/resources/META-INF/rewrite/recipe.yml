@@ -1,0 +1,8 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: com.eximia.grails.ReplaceAssociationIdAccess
+displayName: "Substituir .xxxId por .xxx.id (Groovy, GORM2→GORM6)"
+description: >
+  Recipe semântica baseada em AST que transforma acessos de propriedades sintéticas
+  (obj.customerId → obj.customer.id) mantendo compatibilidade com GORM6+.
+recipeList:
+  - com.eximia.grails.ReplaceAssociationIdAccessRecipe
