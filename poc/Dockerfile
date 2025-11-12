@@ -7,11 +7,11 @@ WORKDIR /workspace
 COPY ../recipe-poc /workspace/recipe-poc
 RUN mvn -q -f recipe-poc/pom.xml -DskipTests install
 
-# ---------- Runner para aplicar no sample-app ----------
+# ---------- Runner para aplicar no sample-grails-app ----------
 FROM maven:3.9-eclipse-temurin-17
 
-WORKDIR /workspace/sample-app
-COPY ../sample-app /workspace/sample-app
+WORKDIR /workspace/sample-grails-app
+COPY ../sample-grails-app /workspace/sample-grails-app
 
 # Copia o repositório Maven do estágio anterior
 COPY --from=build /root/.m2 /root/.m2
