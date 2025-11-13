@@ -70,11 +70,11 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
 
                             J.Return returnStatement = new J.Return(
                                     Tree.randomId(),
-                                    Space.EMPTY,
+                                    Space.build("\n\t\t", Collections.emptyList()), // espaço antes do return
                                     Markers.EMPTY,
                                     new J.TypeCast(
                                             Tree.randomId(),
-                                            Space.EMPTY,
+                                            Space.build(" ", Collections.emptyList()),
                                             Markers.EMPTY,
                                             new J.ControlParentheses<>(
                                                     Tree.randomId(),
@@ -84,7 +84,7 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
                                             ),
                                             new J.MethodInvocation(
                                                     Tree.randomId(),
-                                                    Space.EMPTY,
+                                                    Space.build(" ", Collections.emptyList()),
                                                     Markers.EMPTY,
                                                     null,
                                                     null,
@@ -100,23 +100,23 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
 
                             J.Block methodBody = new J.Block(
                                     Tree.randomId(),
-                                    Space.EMPTY,
+                                    Space.build(" ", Collections.emptyList()), // espaço antes do {
                                     Markers.EMPTY,
                                     JRightPadded.build(false), // statik
                                     Collections.singletonList(JRightPadded.build(returnStatement)), // statements
-                                    Space.EMPTY // end
+                                    Space.build("\n\t", Collections.emptyList()) // quebra de linha antes do }
                             );
 
                             J.MethodDeclaration newMethod = new J.MethodDeclaration(
                                     Tree.randomId(),
-                                    Space.EMPTY,
+                                    Space.build("\n\n\t", Collections.emptyList()),
                                     Markers.EMPTY,
                                     Collections.emptyList(), // leadingAnnotations
                                     Collections.singletonList(new J.Modifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, null, J.Modifier.Type.Public, Collections.emptyList())), // modifiers
                                     null, // typeParameters
-                                    new J.Primitive(Tree.randomId(), Space.EMPTY, Markers.EMPTY, JavaType.Primitive.Long), // returnTypeExpression
+                                    new J.Primitive(Tree.randomId(), Space.build(" ", Collections.emptyList()), Markers.EMPTY, JavaType.Primitive.Long), // returnTypeExpression
                                     new J.MethodDeclaration.IdentifierWithAnnotations(
-                                            new J.Identifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, Collections.emptyList(), methodName, null, null),
+                                            new J.Identifier(Tree.randomId(), Space.build(" ", Collections.emptyList()), Markers.EMPTY, Collections.emptyList(), methodName, null, null),
                                             Collections.emptyList()
                                     ), // name
                                     JContainer.empty(), // parameters
