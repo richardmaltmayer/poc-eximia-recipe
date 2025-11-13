@@ -39,53 +39,53 @@ public class ReplaceAssociationIdAccessRecipe extends Recipe {
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return new GroovyVisitor<ExecutionContext>() {
 
-            private boolean isInMapKey() {
-                if (getCursor().getParent() == null) return false;
-                Object parent = getCursor().getParent().getValue();
-                return parent instanceof G.MapEntry &&
-                        ((G.MapEntry) parent).getKey() == getCursor().getValue();
-            }
-
-            @Override
-            public J visitFieldAccess(J.FieldAccess fa, ExecutionContext ctx) {
-                if (isInMapKey()) {
-                    return fa;
-                }
-
-                String name = fa.getName().getSimpleName();
-                if (name.endsWith("Id") && name.length() > 2) {
-                    String base = name.substring(0, name.length() - 2);
-
-                    // Cria o identificador intermediário .customer
-                    J.Identifier baseIdentifier = new J.Identifier(
-                            UUID.randomUUID(),
-                            fa.getName().getPrefix(),
-                            Markers.EMPTY,
-                            base,
-                            null,
-                            null
-                    );
-
-                    // Clona o FieldAccess original e substitui o nome por .customer
-                    J.FieldAccess baseAccess = fa.withName(baseIdentifier);
-
-                    // Cria o identificador final .id
-                    J.Identifier idIdentifier = new J.Identifier(
-                            UUID.randomUUID(),
-                            fa.getName().getPrefix(),
-                            Markers.EMPTY,
-                            "id",
-                            null,
-                            null
-                    );
-
-                    // Usa withTarget() em vez de withSelect()
-                    J.FieldAccess finalAccess = fa.withTarget(baseAccess).withName(idIdentifier);
-
-                    return finalAccess;
-                }
-                return super.visitFieldAccess(fa, ctx);
-            }
+//            private boolean isInMapKey() {
+//                if (getCursor().getParent() == null) return false;
+//                Object parent = getCursor().getParent().getValue();
+//                return parent instanceof G.MapEntry &&
+//                        ((G.MapEntry) parent).getKey() == getCursor().getValue();
+//            }
+//
+//            @Override
+//            public J visitFieldAccess(J.FieldAccess fa, ExecutionContext ctx) {
+//                if (isInMapKey()) {
+//                    return fa;
+//                }
+//
+//                String name = fa.getName().getSimpleName();
+//                if (name.endsWith("Id") && name.length() > 2) {
+//                    String base = name.substring(0, name.length() - 2);
+//
+//                    // Cria o identificador intermediário .customer
+//                    J.Identifier baseIdentifier = new J.Identifier(
+//                            UUID.randomUUID(),
+//                            fa.getName().getPrefix(),
+//                            Markers.EMPTY,
+//                            base,
+//                            null,
+//                            null
+//                    );
+//
+//                    // Clona o FieldAccess original e substitui o nome por .customer
+//                    J.FieldAccess baseAccess = fa.withName(baseIdentifier);
+//
+//                    // Cria o identificador final .id
+//                    J.Identifier idIdentifier = new J.Identifier(
+//                            UUID.randomUUID(),
+//                            fa.getName().getPrefix(),
+//                            Markers.EMPTY,
+//                            "id",
+//                            null,
+//                            null
+//                    );
+//
+//                    // Usa withTarget() em vez de withSelect()
+//                    J.FieldAccess finalAccess = fa.withTarget(baseAccess).withName(idIdentifier);
+//
+//                    return finalAccess;
+//                }
+//                return super.visitFieldAccess(fa, ctx);
+//            }
         };
     }
 

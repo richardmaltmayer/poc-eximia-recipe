@@ -17,7 +17,7 @@ COPY ../sample-grails-app /workspace/sample-grails-app
 COPY --from=build /root/.m2 /root/.m2
 
 # Define variável da versão do plugin
-ARG REWRITE_PLUGIN_VERSION=5.25.0
+ARG REWRITE_PLUGIN_VERSION=6.23.0
 ENV REWRITE_PLUGIN_VERSION=${REWRITE_PLUGIN_VERSION}
 
 # Executa o OpenRewrite
