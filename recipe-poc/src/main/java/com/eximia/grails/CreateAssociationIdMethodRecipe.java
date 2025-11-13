@@ -29,7 +29,6 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
             public J visitClassDeclaration(G.ClassDeclaration classDecl, ExecutionContext ctx) {
                 Set<String> abstractWithDomainSubclasses = ctx.computeMessageIfAbsent("abstractWithDomainSubclasses", k -> ConcurrentHashMap.newKeySet());
 
-                // Coletar informações de subclasses
                 TypeTree extending = classDecl.getExtends();
                 if (extending != null) {
                     String sourcePath = getCursor().firstEnclosingOrThrow(SourceFile.class).getSourcePath().toString();
@@ -60,17 +59,9 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
                         for (String propertyName : propertyNameList) {
                             String methodName = "get" + capitalize(propertyName) + "Id";
 
-                            System.out.println("add getter: " + methodName);
-
-//                            Statement newMethod = JavaTemplate.builder(
-//                                    "public Long " + methodName + "() {\n" +
-//                                            "    return (Long) this.invokeMethod(\"getAssociationId\", \"" + propertyName + "\");\n" +
-//                                            "}"
-//                            ).build().apply(getCursor(), updatedClass.getBody().getCoordinates().lastStatement());
-
                             J.Return returnStatement = new J.Return(
                                     Tree.randomId(),
-                                    Space.build("\n\t\t", Collections.emptyList()), // espaço antes do return
+                                    Space.build("\n\t\t", Collections.emptyList()),
                                     Markers.EMPTY,
                                     new J.TypeCast(
                                             Tree.randomId(),
@@ -100,30 +91,30 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
 
                             J.Block methodBody = new J.Block(
                                     Tree.randomId(),
-                                    Space.build(" ", Collections.emptyList()), // espaço antes do {
+                                    Space.build(" ", Collections.emptyList()),
                                     Markers.EMPTY,
-                                    JRightPadded.build(false), // statik
-                                    Collections.singletonList(JRightPadded.build(returnStatement)), // statements
-                                    Space.build("\n\t", Collections.emptyList()) // quebra de linha antes do }
+                                    JRightPadded.build(false),
+                                    Collections.singletonList(JRightPadded.build(returnStatement)),
+                                    Space.build("\n\t", Collections.emptyList())
                             );
 
                             J.MethodDeclaration newMethod = new J.MethodDeclaration(
                                     Tree.randomId(),
                                     Space.build("\n\n\t", Collections.emptyList()),
                                     Markers.EMPTY,
-                                    Collections.emptyList(), // leadingAnnotations
-                                    Collections.singletonList(new J.Modifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, null, J.Modifier.Type.Public, Collections.emptyList())), // modifiers
-                                    null, // typeParameters
-                                    new J.Primitive(Tree.randomId(), Space.build(" ", Collections.emptyList()), Markers.EMPTY, JavaType.Primitive.Long), // returnTypeExpression
+                                    Collections.emptyList(),
+                                    Collections.singletonList(new J.Modifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, null, J.Modifier.Type.Public, Collections.emptyList())),
+                                    null,
+                                    new J.Primitive(Tree.randomId(), Space.build(" ", Collections.emptyList()), Markers.EMPTY, JavaType.Primitive.Long),
                                     new J.MethodDeclaration.IdentifierWithAnnotations(
                                             new J.Identifier(Tree.randomId(), Space.build(" ", Collections.emptyList()), Markers.EMPTY, Collections.emptyList(), methodName, null, null),
                                             Collections.emptyList()
-                                    ), // name
-                                    JContainer.empty(), // parameters
-                                    null, // throwz
-                                    methodBody, // body
-                                    null, // defaultValue
-                                    null // methodType
+                                    ),
+                                    JContainer.empty(),
+                                    null,
+                                    methodBody,
+                                    null,
+                                    null
                             );
 
                             statements.add(newMethod);
@@ -172,43 +163,9 @@ public class CreateAssociationIdMethodRecipe extends Recipe {
                 return false;
             }
 
-            private J.MethodDeclaration createAccessorMethod(J.ClassDeclaration classDecl, String propertyName) {
-                String methodName = "get" + capitalize(propertyName) + "Id";
-
-                JavaTemplate methodTemplate = JavaTemplate.builder(
-                                "public Long " + methodName + "() {\n" +
-                                        "    return (Long) this.invokeMethod(\"getAssociationId\", \"" + propertyName + "\");\n" +
-                                        "}"
-                        )
-                        .build();
-
-                Statement newStatement = methodTemplate.apply(getCursor(), classDecl.getBody().getCoordinates().lastStatement());
-
-                return (J.MethodDeclaration) newStatement;
-            }
-
             private String capitalize(String str) {
                 return str.substring(0, 1).toUpperCase() + str.substring(1);
             }
         };
     }
-
-//    @Override
-//    public J visitClassDeclaration(G.ClassDeclaration classDeclaration, ExecutionContext executionContext) {
-//        Boolean isAbstract = classDeclaration.hasModifier(J.Modifier.Type.Abstract);
-//        if (!isAbstract) return classDeclaration;
-//
-//        JavaType.FullyQualified abstractType = TypeUtils.asFullyQualified(classDeclaration.getType());
-//        if (abstractType == null) return classDeclaration;
-//
-//        JavaType.FullyQualified classType = TypeUtils.asFullyQualified(classDeclaration.getType());
-//        if (classType == null) return classDeclaration;
-//
-//        if (hasSubclassesInDomainPackage(classDeclaration, executionContext)) {
-//            System.out.println("has sub classes in domain package");
-//        }
-//
-//        return super.visitClassDeclaration(classDeclaration, executionContext);
-//    }
-
 }
